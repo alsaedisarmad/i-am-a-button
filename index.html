@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="description" content="أنا زرّ - لعبة متصفح ميتا حيث تلعب كزر يحاول الهروب من صفحة الويب">
+  <title>أنا زرّ</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Tajawal-Regular.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/Tajawal-Bold.woff2">
+  <link rel="stylesheet" href="/src/styles/base.css">
+</head>
+<body>
+  <div id="game-root">
+    <!-- Canvas for gameplay -->
+    <canvas id="game-canvas" tabindex="0" aria-label="منطقة اللعب"></canvas>
+
+    <!-- DOM overlay for UI screens (menus, HUD, dialogs) -->
+    <div id="ui-overlay" class="ui-overlay" role="application" aria-live="polite"></div>
+
+    <!-- Cookie banner (fourth-wall) -->
+    <div id="cookie-banner" class="cookie-banner hidden" role="dialog" aria-label="إشعار ملفات تعريف الارتباط">
+      <div class="cookie-content">
+        <p class="cookie-text"></p>
+        <div class="cookie-buttons">
+          <button class="cookie-btn accept" type="button">قبول</button>
+          <button class="cookie-btn reject" type="button">رفض</button>
+          <button class="cookie-btn manage" type="button">إدارة</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Captcha dialog (fourth-wall) -->
+    <div id="captcha-dialog" class="captcha-dialog hidden" role="dialog" aria-modal="true" aria-label="تحقق من أنك لست روبوت">
+      <div class="captcha-content">
+        <div class="captcha-header">
+          <span class="captcha-icon">🤖</span>
+          <h3>تحقق من أنك إنسان</h3>
+        </div>
+        <div class="captcha-challenge"></div>
+        <button id="captcha-verify" class="captcha-btn" type="button">تحقق</button>
+      </div>
+    </div>
+
+    <!-- Fake "Not Responding" dialog (fourth-wall) -->
+    <div id="not-responding-dialog" class="not-responding-dialog hidden" role="alertdialog" aria-modal="true" aria-label="الصفحة لا تستجيب">
+      <div class="not-responding-content">
+        <div class="not-responding-icon">⚠️</div>
+        <h3>الصفحة لا تستجيب</h3>
+        <p>قد تفقد البيانات غير المحفوظة.</p>
+        <div class="not-responding-buttons">
+          <button id="nr-wait" class="nr-btn primary" type="button">انتظار</button>
+          <button id="nr-close" class="nr-btn danger" type="button">إغلاق الصفحة</button>
+        </div>
+        <div class="nr-progress"><div class="nr-bar"></div></div>
+      </div>
+    </div>
+
+    <!-- Achievement toast container -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Settings panel -->
+    <div id="settings-panel" class="settings-panel hidden" role="dialog" aria-label="الإعدادات">
+      <div class="settings-content">
+        <button id="settings-close" class="settings-close" type="button" aria-label="إغلاق الإعدادات">×</button>
+        <h2>الإعدادات</h2>
+        <div class="setting-row">
+          <label for="setting-mute">
+            <input type="checkbox" id="setting-mute" role="switch">
+            <span>كتم الصوت</span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <label for="setting-reduced-motion">
+            <input type="checkbox" id="setting-reduced-motion" role="switch">
+            <span>تقليل الحركة</span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <label for="setting-digits">
+            <span>نمط الأرقام</span>
+            <select id="setting-digits">
+              <option value="arabic">عربية-هندية (١٢٣)</option>
+              <option value="western">غربية (123)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

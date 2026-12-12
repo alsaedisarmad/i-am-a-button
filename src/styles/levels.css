@@ -1,0 +1,399 @@
+/**
+ * Level-specific styles and responsive adjustments
+ */
+
+:root {
+  /* Level color themes */
+  --level1-bg: #0d1117;
+  --level1-accent: #00d9a5;
+  --level1-wall: #21262d;
+
+  --level2-bg: #1a0d1a;
+  --level2-accent: #ff6b9d;
+  --level2-wall: #3d1a3d;
+
+  --level3-bg: #0d1a1a;
+  --level3-accent: #00ffff;
+  --level3-wall: #1a3d3d;
+
+  --level4-bg: #1a1a0d;
+  --level4-accent: #ffd700;
+  --level4-wall: #3d3d1a;
+
+  --level5-bg: #1a0d0d;
+  --level5-accent: #ff4444;
+  --level5-wall: #3d1a1a;
+
+  --endless-bg: #0a0a1a;
+  --endless-accent: #bb86fc;
+  --endless-wall: #1a1a3d;
+}
+
+/* Canvas container */
+#game-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  background: var(--level1-bg);
+  touch-action: none;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: none; /* Hidden during gameplay, custom cursor */
+}
+
+/* Level transition overlay */
+.level-transition {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--level1-bg);
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Tajawal', 'Tahoma', sans-serif;
+  direction: rtl;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.level-transition--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.level-transition__level {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--level1-accent);
+  margin-bottom: 16px;
+  text-shadow: 0 0 20px var(--level1-accent);
+}
+
+.level-transition__name {
+  font-size: 24px;
+  color: #8b949e;
+  margin-bottom: 32px;
+}
+
+.level-transition__progress {
+  width: 300px;
+  height: 6px;
+  background: #21262d;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.level-transition__bar {
+  height: 100%;
+  background: var(--level1-accent);
+  width: 0%;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 10px var(--level1-accent);
+}
+
+/* Level-specific canvas backgrounds (applied via JS) */
+.canvas-level-1 {
+  background: var(--level1-bg);
+}
+.canvas-level-2 {
+  background: var(--level2-bg);
+}
+.canvas-level-3 {
+  background: var(--level3-bg);
+}
+.canvas-level-4 {
+  background: var(--level4-bg);
+}
+.canvas-level-5 {
+  background: var(--level5-bg);
+}
+.canvas-endless {
+  background: var(--endless-bg);
+}
+
+/* Mobile virtual controls */
+.mobile-controls {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px;
+  pointer-events: none;
+  z-index: 100;
+  display: none; /* Shown via JS on touch devices */
+}
+
+.mobile-controls--visible {
+  display: block;
+}
+
+.virtual-joystick {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 120px;
+  height: 120px;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.virtual-joystick__base {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 3px solid rgba(0, 217, 165, 0.3);
+  border-radius: 50%;
+  background: rgba(13, 17, 23, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+.virtual-joystick__stick {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50px;
+  height: 50px;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--level1-accent);
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(0, 217, 165, 0.3), rgba(0, 217, 165, 0.1));
+  transition: transform 0.05s ease-out;
+  pointer-events: none;
+}
+
+.dash-button {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  width: 80px;
+  height: 80px;
+  pointer-events: auto;
+  touch-action: none;
+  border: 3px solid rgba(255, 215, 0, 0.3);
+  border-radius: 50%;
+  background: rgba(13, 17, 23, 0.5);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffd700;
+  font-size: 24px;
+  font-weight: 700;
+  user-select: none;
+  transition: all 0.1s;
+}
+
+.dash-button:active {
+  transform: scale(0.95);
+  background: rgba(255, 215, 0, 0.2);
+  border-color: #ffd700;
+}
+
+.dash-button--cooldown {
+  opacity: 0.5;
+  border-color: rgba(255, 215, 0, 0.1);
+  color: #8b949e;
+}
+
+.dash-button__cooldown {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from -90deg,
+    transparent 0%,
+    transparent var(--progress, 0%),
+    rgba(255, 215, 0, 0.3) var(--progress, 0%)
+  );
+  pointer-events: none;
+}
+
+/* Touch indicators for debugging */
+.touch-indicator {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(0, 217, 165, 0.5);
+  border: 2px solid var(--level1-accent);
+  pointer-events: none;
+  z-index: 200;
+  transform: translate(-50%, -50%);
+  animation: touchRipple 0.3s ease-out forwards;
+}
+
+@keyframes touchRipple {
+  from {
+    width: 20px;
+    height: 20px;
+    opacity: 1;
+  }
+  to {
+    width: 60px;
+    height: 60px;
+    opacity: 0;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .virtual-joystick {
+    width: 100px;
+    height: 100px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .virtual-joystick__stick {
+    width: 40px;
+    height: 40px;
+  }
+
+  .dash-button {
+    width: 70px;
+    height: 70px;
+    left: 12px;
+    bottom: 12px;
+    font-size: 20px;
+  }
+
+  .level-transition__level {
+    font-size: 36px;
+  }
+
+  .level-transition__name {
+    font-size: 18px;
+  }
+
+  .level-transition__progress {
+    width: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .virtual-joystick {
+    width: 90px;
+    height: 90px;
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .virtual-joystick__stick {
+    width: 36px;
+    height: 36px;
+  }
+
+  .dash-button {
+    width: 64px;
+    height: 64px;
+    left: 8px;
+    bottom: 8px;
+    font-size: 18px;
+  }
+
+  .level-transition__level {
+    font-size: 28px;
+  }
+
+  .level-transition__progress {
+    width: 200px;
+  }
+}
+
+/* Landscape mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .virtual-joystick {
+    width: 80px;
+    height: 80px;
+    bottom: 8px;
+  }
+
+  .virtual-joystick__stick {
+    width: 32px;
+    height: 32px;
+  }
+
+  .dash-button {
+    width: 60px;
+    height: 60px;
+    bottom: 8px;
+    font-size: 16px;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --level1-accent: #00ffcc;
+    --level2-accent: #ff88aa;
+    --level3-accent: #00ffff;
+    --level4-accent: #ffff00;
+    --level5-accent: #ff6666;
+    --endless-accent: #dd88ff;
+  }
+
+  .virtual-joystick__base,
+  .dash-button {
+    border-width: 4px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .level-transition,
+  .virtual-joystick__stick,
+  .dash-button,
+  .touch-indicator {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .level-transition__bar {
+    transition: none;
+  }
+}
+
+/* Focus visible for accessibility */
+.virtual-joystick:focus-visible,
+.dash-button:focus-visible {
+  outline: 3px solid var(--level1-accent);
+  outline-offset: 2px;
+}
+
+/* Screen reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Print styles */
+@media print {
+  .mobile-controls,
+  .level-transition,
+  #game-canvas {
+    display: none !important;
+  }
+}

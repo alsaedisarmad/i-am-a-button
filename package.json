@@ -1,0 +1,33 @@
+{
+  "name": "i-am-a-button",
+  "version": "1.0.0",
+  "description": "أنا زرّ - A meta browser game where you play as a button trying to escape the web page",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src --ext .js",
+    "format": "prettier --write \"src/**/*.js\" \"*.html\" \"*.css\" \"*.json\""
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.3.0",
+    "terser": "^5.30.0",
+    "vite": "^5.4.0",
+    "vitest": "^2.0.0"
+  },
+  "keywords": [
+    "game",
+    "browser-game",
+    "arabic",
+    "meta",
+    "fourth-wall"
+  ],
+  "author": "",
+  "license": "MIT"
+}
